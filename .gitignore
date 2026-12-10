@@ -1,0 +1,7 @@
+__pycache__/
+/.build-venv/
+/build/
+/build-*/
+/*.spec
+/dist/*
+!/dist/MacroStudio-2.0.16.exe

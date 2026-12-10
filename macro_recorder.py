@@ -23,7 +23,7 @@ from pynput.keyboard import Key, KeyCode
 
 
 APP_TITLE = "Macro Studio"
-APP_VERSION = "2.0.16"
+APP_VERSION = "2.0.17"
 SCHEMA_VERSION = 3
 DEFAULT_SHORTCUTS = {
     "record": "Ctrl+Alt+R",
@@ -136,15 +136,15 @@ class MacroRecorderApp:
         self.root.title(f"Macro Studio {APP_VERSION} · Desktop Recorder")
         screen_width = self.root.winfo_screenwidth()
         screen_height = self.root.winfo_screenheight()
-        window_width = min(1080, max(720, screen_width - 48))
-        window_height = min(740, max(540, screen_height - 112))
+        window_width = min(1280, max(820, screen_width - 48))
+        window_height = min(820, max(560, screen_height - 112))
         x = max(0, (screen_width - window_width) // 2)
         y = max(0, (screen_height - window_height) // 2)
         self.root.geometry(f"{window_width}x{window_height}+{x}+{y}")
         self.root.minsize(min(720, window_width), min(500, window_height))
-        self.root.configure(bg="#111217")
-        self.logo_source = tk.PhotoImage(file=str(resource_path("assets/macro-studio.png")))
-        self.logo_image = self.logo_source.subsample(4, 4)
+        self.root.configure(bg="#0d0e15")
+        self.logo_source = tk.PhotoImage(file=str(resource_path("assets/aemeath-logo.png")))
+        self.logo_image = self.logo_source.subsample(2, 2)
         self.root.iconphoto(True, self.logo_image)
 
         self.events: list[MacroEvent] = []
@@ -200,27 +200,31 @@ class MacroRecorderApp:
     def _style(self) -> None:
         style = ttk.Style()
         style.theme_use("clam")
-        style.configure("TFrame", background="#111217")
-        style.configure("Panel.TFrame", background="#191a22")
-        style.configure("TLabel", background="#111217", foreground="#f3f1f8", font=("Segoe UI", 10))
-        style.configure("Muted.TLabel", background="#111217", foreground="#a8a6b3", font=("Segoe UI", 9))
-        style.configure("Panel.TLabel", background="#191a22", foreground="#f3f1f8", font=("Segoe UI", 10))
-        style.configure("Title.TLabel", background="#111217", foreground="#f6f4fa", font=("Segoe UI", 20, "bold"))
-        style.configure("TButton", font=("Segoe UI", 9, "bold"), padding=(12, 8), background="#191a22", foreground="#f3f1f8", bordercolor="#30313d", focusthickness=0)
-        style.map("TButton", background=[("active", "#282a35"), ("disabled", "#292a33")], foreground=[("disabled", "#888794")])
-        style.configure("Accent.TButton", background="#8b68ed", foreground="white", bordercolor="#8b68ed")
-        style.map("Accent.TButton", background=[("active", "#7654d2"), ("disabled", "#514566")])
-        style.configure("Danger.TButton", background="#352127", foreground="#f27f90", bordercolor="#62313d")
-        style.map("Danger.TButton", background=[("active", "#4a252d")])
-        style.configure("Mini.TButton", font=("Segoe UI Symbol", 10, "bold"), padding=(5, 3), background="#20212b", foreground="#f3f1f8", bordercolor="#30313d")
-        style.map("Mini.TButton", background=[("active", "#392d5d"), ("disabled", "#20212b")], foreground=[("disabled", "#777583")])
-        style.configure("Horizontal.TProgressbar", background="#8b68ed", troughcolor="#30313d", bordercolor="#30313d")
-        style.configure("TCombobox", fieldbackground="#191a22", background="#191a22", foreground="#f3f1f8", arrowcolor="#a8a6b3", padding=5)
-        style.map("TCombobox", fieldbackground=[("readonly", "#191a22")], foreground=[("readonly", "#f3f1f8")])
-        style.configure("TSpinbox", fieldbackground="#191a22", background="#191a22", foreground="#f3f1f8", arrowcolor="#a8a6b3", bordercolor="#30313d", padding=5)
-        style.configure("Vertical.TScrollbar", background="#20212b", troughcolor="#111217", bordercolor="#111217", arrowcolor="#a8a6b3")
-        style.configure("Action.Treeview", background="#191a22", fieldbackground="#191a22", foreground="#e6e4ec", rowheight=30, font=("Segoe UI", 9), borderwidth=0)
-        style.configure("Action.Treeview.Heading", background="#20212b", foreground="#aaa8b3", font=("Segoe UI", 9, "bold"), padding=(8, 8), relief="flat")
+        style.configure("TFrame", background="#0d0e15")
+        style.configure("Panel.TFrame", background="#141722")
+        style.configure("Inset.TFrame", background="#1c1f2e")
+        style.configure("TLabel", background="#0d0e15", foreground="#f4f3f8", font=("Segoe UI", 10))
+        style.configure("Muted.TLabel", background="#0d0e15", foreground="#a4a7b8", font=("Segoe UI", 9))
+        style.configure("Panel.TLabel", background="#141722", foreground="#f4f3f8", font=("Segoe UI", 10))
+        style.configure("Inset.TLabel", background="#1c1f2e", foreground="#f4f3f8", font=("Segoe UI", 9))
+        style.configure("Title.TLabel", background="#0d0e15", foreground="#faf9fc", font=("Segoe UI", 21, "bold"))
+        style.configure("TButton", font=("Segoe UI", 9, "bold"), padding=(9, 7), background="#1c1f2e", foreground="#ecebf2", bordercolor="#303448", focusthickness=0)
+        style.map("TButton", background=[("active", "#292d40"), ("disabled", "#222431")], foreground=[("disabled", "#777b8e")])
+        style.configure("Accent.TButton", background="#8b5cf6", foreground="white", bordercolor="#8b5cf6")
+        style.map("Accent.TButton", background=[("active", "#7447dd"), ("disabled", "#463866")])
+        style.configure("Record.TButton", background="#ff2e63", foreground="white", bordercolor="#ff2e63", padding=(10, 10))
+        style.map("Record.TButton", background=[("active", "#e52355"), ("disabled", "#65263b")])
+        style.configure("Danger.TButton", background="#291923", foreground="#ff7b97", bordercolor="#623047")
+        style.map("Danger.TButton", background=[("active", "#40202f")])
+        style.configure("Mini.TButton", font=("Segoe UI Symbol", 10, "bold"), padding=(5, 3), background="#202333", foreground="#f3f1f8", bordercolor="#303448")
+        style.map("Mini.TButton", background=[("active", "#392d5d"), ("disabled", "#202333")], foreground=[("disabled", "#777583")])
+        style.configure("Horizontal.TProgressbar", background="#8b5cf6", troughcolor="#303448", bordercolor="#303448")
+        style.configure("TCombobox", fieldbackground="#1c1f2e", background="#1c1f2e", foreground="#f3f1f8", arrowcolor="#a4a7b8", padding=5)
+        style.map("TCombobox", fieldbackground=[("readonly", "#1c1f2e")], foreground=[("readonly", "#f3f1f8")])
+        style.configure("TSpinbox", fieldbackground="#1c1f2e", background="#1c1f2e", foreground="#f3f1f8", arrowcolor="#a4a7b8", bordercolor="#303448", padding=5)
+        style.configure("Vertical.TScrollbar", background="#202333", troughcolor="#141722", bordercolor="#141722", arrowcolor="#a4a7b8")
+        style.configure("Action.Treeview", background="#141722", fieldbackground="#141722", foreground="#e6e4ec", rowheight=31, font=("Segoe UI", 9), borderwidth=0)
+        style.configure("Action.Treeview.Heading", background="#1c1f2e", foreground="#aeb1c1", font=("Segoe UI", 9, "bold"), padding=(8, 9), relief="flat")
         style.map("Action.Treeview", background=[("selected", "#392d5d")], foreground=[("selected", "#f5f1ff")])
 
     def _build_ui(self) -> None:
@@ -231,7 +235,7 @@ class MacroRecorderApp:
         file_menu.add_command(label="Simpan", command=self.save_file, accelerator="Ctrl+S")
         file_menu.add_separator()
         file_menu.add_command(label="Keluar", command=self.close)
-        menu.add_cascade(label="File", menu=file_menu)
+        menu.add_cascade(label="Berkas", menu=file_menu)
         settings_menu = tk.Menu(menu, tearoff=False)
         settings_menu.add_command(label="Shortcut & playback…", command=self.open_shortcut_settings)
         menu.add_cascade(label="Pengaturan", menu=settings_menu)
@@ -240,113 +244,199 @@ class MacroRecorderApp:
         self.root.bind_all("<Control-o>", lambda _event: self.open_file())
         self.root.bind_all("<Control-s>", lambda _event: self.save_file())
 
-        outer = ttk.Frame(self.root, padding=(22, 16, 22, 14))
+        outer = ttk.Frame(self.root, padding=(16, 12, 16, 10))
         outer.pack(fill="both", expand=True)
         heading = ttk.Frame(outer)
-        heading.pack(fill="x", pady=(0, 12))
+        heading.pack(fill="x", pady=(0, 10))
         identity = ttk.Frame(heading)
         identity.pack(side="left", anchor="w")
-        ttk.Label(identity, image=self.logo_image).pack(side="left", padx=(0, 12))
+        logo_wrap = tk.Frame(identity, bg="#1c1f2e", highlightthickness=1, highlightbackground="#34384d")
+        logo_wrap.pack(side="left", padx=(0, 12))
+        tk.Label(logo_wrap, image=self.logo_image, bg="#1c1f2e").pack(padx=5, pady=5)
         title_group = ttk.Frame(identity)
         title_group.pack(side="left", anchor="w")
-        ttk.Label(title_group, text="MACRO STUDIO", foreground="#c4aaff", font=("Segoe UI", 9, "bold")).pack(anchor="w")
+        ttk.Label(title_group, text=f"MACRO STUDIO {APP_VERSION.upper()}", foreground="#b79aff", font=("Segoe UI", 9, "bold")).pack(anchor="w")
         ttk.Label(title_group, text="Desktop Recorder", style="Title.TLabel").pack(anchor="w", pady=(1, 0))
         ttk.Label(title_group, text="Rekam langkah. Tinjau. Putar ulang dengan kendali.", style="Muted.TLabel").pack(anchor="w", pady=(3, 0))
-        ttk.Label(title_group, textvariable=self.status, style="Muted.TLabel").pack(anchor="w", pady=(5, 0))
-        brand_art = tk.Canvas(heading, width=128, height=54, bg="#111217", highlightthickness=0)
-        brand_art.pack(side="right", padx=(12, 14))
-        brand_art.create_line(8, 40, 34, 40, 48, 24, 70, 24, 86, 12, 120, 12, fill="#4d3b78", width=2, smooth=True)
-        for x, y, color, radius in ((14, 40, "#8b68ed", 4), (48, 24, "#8b68ed", 5), (86, 12, "#70d9bd", 4), (118, 12, "#ffd569", 3)):
+        brand_art = tk.Canvas(heading, width=106, height=36, bg="#0d0e15", highlightthickness=0)
+        brand_art.pack(side="right", padx=(12, 6))
+        brand_art.create_line(4, 27, 24, 27, 36, 17, 57, 17, 71, 8, 101, 8, fill="#514174", width=2, smooth=True)
+        for x, y, color, radius in ((8, 27, "#8b5cf6", 3), (36, 17, "#8b5cf6", 4), (71, 8, "#10b981", 3), (99, 8, "#ffb800", 3)):
             brand_art.create_oval(x-radius, y-radius, x+radius, y+radius, fill=color, outline="")
-        self.state_badge = tk.Label(heading, text="● SIAP", bg="#111217", fg="#4bcc95", font=("Segoe UI", 10, "bold"))
-        self.state_badge.pack(side="right", padx=(0, 5))
+        self.state_badge = tk.Label(heading, text="● SIAP", bg="#123027", fg="#10b981", font=("Segoe UI", 9, "bold"), padx=11, pady=7)
+        self.state_badge.pack(side="right", anchor="center", padx=(10, 4))
+        mini_logo = tk.Label(heading, image=self.logo_image, bg="#0d0e15")
+        mini_logo.pack(side="right", padx=(8, 4))
 
-        toolbar = ttk.Frame(outer, style="Panel.TFrame", padding=(10, 9))
-        toolbar.pack(fill="x", pady=(0, 12))
-        playback_row = ttk.Frame(toolbar, style="Panel.TFrame")
-        playback_row.pack(fill="x", pady=(0, 6))
-        self.record_button = ttk.Button(playback_row, text="●  Rekam", style="Danger.TButton", command=self.start_recording)
-        self.record_button.pack(side="left", padx=(0, 6))
-        self.stop_button = ttk.Button(playback_row, text="■  Stop", command=self.stop_macro, state="disabled")
-        self.stop_button.pack(side="left", padx=(0, 6))
-        self.play_button = ttk.Button(playback_row, text="▶  Putar", style="Accent.TButton", command=self.start_playback, state="disabled")
-        self.play_button.pack(side="left", padx=(0, 6))
-        self.pause_button = ttk.Button(playback_row, text="Ⅱ  Jeda", command=self.toggle_pause, state="disabled")
-        self.pause_button.pack(side="left")
-        ttk.Label(playback_row, text="Kecepatan", style="Muted.TLabel").pack(side="right", padx=(8, 0))
-        ttk.Label(playback_row, text="×", style="Muted.TLabel").pack(side="right", padx=(0, 4))
-        self.speed_box = ttk.Combobox(playback_row, textvariable=self.speed, values=(0.5, 0.75, 1.0, 1.25, 1.5, 2.0), width=6, state="readonly")
-        self.speed_box.pack(side="right")
+        body = ttk.Frame(outer)
+        body.pack(fill="both", expand=True)
+        body.columnconfigure(0, weight=4, minsize=305)
+        body.columnconfigure(1, weight=7, minsize=390)
+        body.rowconfigure(0, weight=1)
 
-        utility_row = ttk.Frame(toolbar, style="Panel.TFrame")
-        utility_row.pack(fill="x")
-        self.emergency_button = ttk.Button(utility_row, text="Hentikan darurat", style="Danger.TButton", command=self.emergency_stop, state="disabled")
-        self.emergency_button.pack(side="left", padx=(0, 8))
-        ttk.Separator(utility_row, orient="vertical").pack(side="left", fill="y", padx=(0, 8))
-        ttk.Button(utility_row, text="Buka macro", command=self.open_file).pack(side="left", padx=(0, 6))
-        ttk.Button(utility_row, text="Simpan", command=self.save_file).pack(side="left", padx=(0, 6))
-        ttk.Button(utility_row, text="Mode mini", command=self.enter_mini_mode).pack(side="left", padx=(0, 6))
-        ttk.Button(utility_row, text="Pengaturan", command=self.open_shortcut_settings).pack(side="left")
+        left = ttk.Frame(body)
+        left.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
+        right = ttk.Frame(body)
+        right.grid(row=0, column=1, sticky="nsew", padx=(8, 0))
+        right.rowconfigure(0, weight=1)
+        right.columnconfigure(0, weight=1)
 
-        targetbar = ttk.Frame(outer, style="Panel.TFrame", padding=(12, 9))
-        targetbar.pack(fill="x", pady=(0, 12))
+        control = ttk.Frame(left, style="Panel.TFrame", padding=12)
+        control.pack(fill="x", pady=(0, 8))
+        for column in range(3):
+            control.columnconfigure(column, weight=1, uniform="ctrl")
+        self.record_button = ttk.Button(control, text="●  REKAM", style="Record.TButton", command=self.start_recording)
+        self.record_button.grid(row=0, column=0, columnspan=3, sticky="ew", pady=(0, 8))
+        self.stop_button = ttk.Button(control, text="■ Stop", command=self.stop_macro, state="disabled")
+        self.stop_button.grid(row=1, column=0, sticky="ew", padx=(0, 4))
+        self.play_button = ttk.Button(control, text="▶ Putar", style="Accent.TButton", command=self.start_playback, state="disabled")
+        self.play_button.grid(row=1, column=1, sticky="ew", padx=4)
+        self.pause_button = ttk.Button(control, text="Ⅱ Jeda", command=self.toggle_pause, state="disabled")
+        self.pause_button.grid(row=1, column=2, sticky="ew", padx=(4, 0))
+        ttk.Separator(control).grid(row=2, column=0, columnspan=3, sticky="ew", pady=9)
+        self.emergency_button = ttk.Button(control, text="! Hentikan darurat", style="Danger.TButton", command=self.emergency_stop, state="disabled")
+        self.emergency_button.grid(row=3, column=0, columnspan=3, sticky="ew", pady=(0, 7))
+        ttk.Button(control, text="Buka macro", command=self.open_file).grid(row=4, column=0, sticky="ew", padx=(0, 4), pady=(0, 5))
+        ttk.Button(control, text="Simpan", command=self.save_file).grid(row=4, column=1, sticky="ew", padx=4, pady=(0, 5))
+        ttk.Button(control, text="Mode mini", command=self.enter_mini_mode).grid(row=4, column=2, sticky="ew", padx=(4, 0), pady=(0, 5))
+        ttk.Button(control, text="Pengaturan", command=self.open_shortcut_settings).grid(row=5, column=0, columnspan=3, sticky="ew")
+
+        targetbar = ttk.Frame(left, style="Panel.TFrame", padding=12)
+        targetbar.pack(fill="x", pady=(0, 8))
+        ttk.Label(targetbar, text="JENDELA TARGET", style="Panel.TLabel", font=("Segoe UI", 9, "bold")).pack(anchor="w", pady=(0, 7))
         target_row = ttk.Frame(targetbar, style="Panel.TFrame")
         target_row.pack(fill="x")
-        ttk.Label(target_row, text="Jendela target", style="Panel.TLabel").pack(side="left", padx=(0, 10))
-        self.target_box = ttk.Combobox(target_row, textvariable=self.target_var, state="readonly", width=48)
+        self.target_box = ttk.Combobox(target_row, textvariable=self.target_var, state="readonly")
         self.target_box.pack(side="left", fill="x", expand=True)
         self.target_box.bind("<<ComboboxSelected>>", lambda _event: self._update_target_status())
-        self.refresh_target_button = ttk.Button(target_row, text="Muat ulang", command=self.refresh_windows)
-        self.refresh_target_button.pack(side="left", padx=(8, 0))
-        self.target_status_label = tk.Label(targetbar, textvariable=self.target_state_text, bg="#191a22", fg=self.target_state_color, font=("Segoe UI", 9, "bold"))
-        self.target_status_label.pack(anchor="w", padx=(0, 0), pady=(7, 0))
+        self.refresh_target_button = ttk.Button(target_row, text="↻", width=3, command=self.refresh_windows)
+        self.refresh_target_button.pack(side="left", padx=(6, 0))
+        self.target_status_label = tk.Label(targetbar, textvariable=self.target_state_text, bg="#141722", fg=self.target_state_color, font=("Segoe UI", 8, "bold"), anchor="w", wraplength=320)
+        self.target_status_label.pack(fill="x", pady=(7, 0))
 
-        detail = ttk.Frame(outer, style="Panel.TFrame", padding=(14, 12, 14, 10))
-        detail.pack(fill="both", expand=True)
+        speed_panel = ttk.Frame(left, style="Panel.TFrame", padding=12)
+        speed_panel.pack(fill="x", pady=(0, 8))
+        ttk.Label(speed_panel, text="KECEPATAN PLAYBACK", style="Panel.TLabel", font=("Segoe UI", 9, "bold")).pack(anchor="w", pady=(0, 7))
+        speed_row = ttk.Frame(speed_panel, style="Panel.TFrame")
+        speed_row.pack(fill="x")
+        for column in range(4):
+            speed_row.columnconfigure(column, weight=1, uniform="speed")
+        self.speed_buttons = []
+        for column, value in enumerate((0.5, 1.0, 1.5, 2.0)):
+            button = ttk.Button(speed_row, text=f"{value:.1f}×", command=lambda selected=value: self._set_speed(selected))
+            button.grid(row=0, column=column, sticky="ew", padx=(0 if column == 0 else 3, 0 if column == 3 else 3))
+            self.speed_buttons.append((button, value))
+        speed_custom = ttk.Frame(speed_panel, style="Panel.TFrame")
+        speed_custom.pack(fill="x", pady=(8, 0))
+        ttk.Label(speed_custom, text="Kustom", style="Muted.TLabel").pack(side="left")
+        self.speed_box = ttk.Combobox(speed_custom, textvariable=self.speed, values=(0.5, 0.75, 1.0, 1.25, 1.5, 2.0), width=7, state="readonly")
+        self.speed_box.pack(side="right")
+        self.speed_box.bind("<<ComboboxSelected>>", self._speed_selected)
+        self._refresh_speed_buttons()
+
+        footer_left = ttk.Frame(left)
+        footer_left.pack(fill="both", expand=True)
+        ttk.Label(footer_left, text="Shortcut dapat diubah dari Pengaturan", style="Muted.TLabel", wraplength=330).pack(anchor="w", side="bottom", pady=(5, 0))
+        self.progress = ttk.Progressbar(footer_left, mode="determinate", maximum=100, style="Horizontal.TProgressbar")
+        self.progress.pack(fill="x", side="bottom", pady=(0, 6))
+
+        detail = ttk.Frame(right, style="Panel.TFrame", padding=(12, 11, 12, 10))
+        detail.grid(row=0, column=0, sticky="nsew")
+        detail.rowconfigure(1, weight=1)
+        detail.columnconfigure(0, weight=1)
         list_header = ttk.Frame(detail, style="Panel.TFrame")
-        list_header.pack(fill="x", pady=(0, 9))
+        list_header.grid(row=0, column=0, sticky="ew", pady=(0, 8))
         ttk.Label(list_header, text="Langkah macro", style="Panel.TLabel", font=("Segoe UI", 11, "bold")).pack(side="left")
-        ttk.Label(list_header, textvariable=self.count, style="Muted.TLabel").pack(side="right", padx=(12, 0))
         self.delete_button = ttk.Button(list_header, text="Hapus langkah terpilih", style="Danger.TButton", command=self.delete_selected, state="disabled")
-        self.delete_button.pack(side="right", padx=(0, 10))
+        self.delete_button.pack(side="right")
+        ttk.Label(list_header, textvariable=self.count, style="Inset.TLabel", padding=(9, 5)).pack(side="right", padx=(0, 8))
 
         table_frame = ttk.Frame(detail, style="Panel.TFrame")
-        table_frame.pack(fill="both", expand=True)
-        columns = ("number", "time", "action", "details")
+        table_frame.grid(row=1, column=0, sticky="nsew")
+        table_frame.rowconfigure(0, weight=1)
+        table_frame.columnconfigure(0, weight=1)
+        columns = ("number", "time", "action", "details", "status")
         self.actions = ttk.Treeview(table_frame, columns=columns, show="headings", style="Action.Treeview", selectmode="extended")
         self.actions.heading("number", text="#")
         self.actions.heading("time", text="WAKTU")
         self.actions.heading("action", text="AKSI")
         self.actions.heading("details", text="RINCIAN")
-        self.actions.column("number", width=54, minwidth=44, stretch=False, anchor="center")
-        self.actions.column("time", width=95, minwidth=82, stretch=False)
-        self.actions.column("action", width=145, minwidth=120, stretch=False)
-        self.actions.column("details", width=520, minwidth=200, stretch=True)
+        self.actions.heading("status", text="STATUS")
+        self.actions.column("number", width=48, minwidth=42, stretch=False, anchor="center")
+        self.actions.column("time", width=86, minwidth=72, stretch=False)
+        self.actions.column("action", width=130, minwidth=108, stretch=False)
+        self.actions.column("details", width=310, minwidth=120, stretch=True)
+        self.actions.column("status", width=84, minwidth=70, stretch=False, anchor="center")
         self.actions.tag_configure("mouse", foreground="#7bb8f4")
         self.actions.tag_configure("keyboard", foreground="#8b68ed")
         self.actions.tag_configure("scroll", foreground="#4bcc95")
-        self.actions.pack(side="left", fill="both", expand=True)
+        self.actions.grid(row=0, column=0, sticky="nsew")
         scrollbar = ttk.Scrollbar(table_frame, orient="vertical", command=self.actions.yview)
-        scrollbar.pack(side="right", fill="y")
+        scrollbar.grid(row=0, column=1, sticky="ns")
         self.actions.configure(yscrollcommand=scrollbar.set)
-
+        self.empty_state = ttk.Frame(table_frame, style="Panel.TFrame")
+        self.empty_state.place(relx=0.5, rely=0.5, anchor="center")
+        self.empty_frames = []
+        try:
+            gif_path = str(resource_path("assets/aemeath-empty.gif"))
+            frame_index = 0
+            while True:
+                frame = tk.PhotoImage(file=gif_path, format=f"gif -index {frame_index}")
+                self.empty_frames.append(frame.subsample(2, 2))
+                frame_index += 1
+        except tk.TclError:
+            pass
+        self.empty_frame_index = 0
+        self.empty_image_label = tk.Label(self.empty_state, image=self.empty_frames[0] if self.empty_frames else "", bg="#141722")
+        self.empty_image_label.pack(pady=(0, 7))
+        tk.Label(self.empty_state, text="Belum ada langkah macro terekam.", bg="#141722", fg="#f4f3f8", font=("Segoe UI", 11, "bold")).pack()
+        tk.Label(self.empty_state, text="Tekan REKAM atau gunakan shortcut Rekam dari Pengaturan.\nAksi mouse dan keyboard akan tampil di sini.", bg="#141722", fg="#a4a7b8", font=("Segoe UI", 9), justify="center").pack(pady=(5, 0))
+        self._update_empty_state()
+        self.root.after(100, self._animate_empty_state)
         self.actions.bind("<<TreeviewSelect>>", lambda _event: self.delete_button.configure(state="normal" if self.actions.selection() and self.state == "idle" else "disabled"))
-
-        self.progress = ttk.Progressbar(outer, mode="determinate", maximum=100, style="Horizontal.TProgressbar")
-        self.progress.pack(fill="x", pady=(12, 8))
-        footer = ttk.Frame(outer)
-        footer.pack(fill="x")
-        ttk.Label(footer, textvariable=self.file_label, style="Muted.TLabel").pack(side="left", fill="x", expand=True)
-        ttk.Label(footer, text="Shortcut dapat diubah dari Pengaturan", style="Muted.TLabel").pack(side="right")
-        ttk.Label(outer, text="Catatan: input keyboard dan koordinat klik tersimpan di macro. Jangan merekam kata sandi atau data pribadi.", style="Muted.TLabel").pack(anchor="w", pady=(6, 0))
-
-        log_frame = ttk.Frame(outer, style="Panel.TFrame", padding=1)
-        log_frame.pack(fill="x", pady=(10, 0))
-        self.log = tk.Text(log_frame, height=3, bg="#191a22", fg="#a8a6b3", insertbackground="#f3f1f8", relief="flat", wrap="word", font=("Segoe UI", 9), padx=10, pady=7, state="disabled")
-        self.log.pack(fill="both", expand=True)
+        bottom = ttk.Frame(outer)
+        bottom.pack(fill="x", pady=(9, 0))
+        ttk.Label(bottom, textvariable=self.status, style="Muted.TLabel").pack(side="left", fill="x", expand=True)
+        ttk.Label(bottom, textvariable=self.file_label, style="Muted.TLabel").pack(side="right")
+        self.log = tk.Text(outer, height=2, bg="#141722", fg="#a4a7b8", insertbackground="#f4f3f8", relief="flat", wrap="word", font=("Consolas", 8), padx=8, pady=5, state="disabled")
+        self.log.pack(fill="x", pady=(5, 0))
+        ttk.Label(outer, text="Catatan: input keyboard dan koordinat klik tersimpan di macro. Jangan merekam kata sandi atau data pribadi.", style="Muted.TLabel").pack(anchor="w", pady=(4, 0))
         self._log("Siap. Tekan Rekam untuk menangkap aksi mouse dan keyboard.")
         self.refresh_windows()
         self._start_emergency_listener()
+
+    def _set_speed(self, value: float) -> None:
+        self.speed.set(float(value))
+        self.playback_speed = float(value)
+        self._refresh_speed_buttons()
+
+    def _speed_selected(self, _event: Any = None) -> None:
+        try:
+            self.playback_speed = float(self.speed.get())
+        except (TypeError, ValueError):
+            self.playback_speed = 1.0
+        self._refresh_speed_buttons()
+
+    def _refresh_speed_buttons(self) -> None:
+        for button, value in getattr(self, "speed_buttons", []):
+            button.configure(style="Accent.TButton" if abs(float(self.speed.get()) - value) < 0.001 else "TButton")
+
+    def _update_empty_state(self) -> None:
+        if not hasattr(self, "empty_state"):
+            return
+        if self.events:
+            self.empty_state.place_forget()
+        else:
+            self.empty_state.place(relx=0.5, rely=0.5, anchor="center")
+
+    def _animate_empty_state(self) -> None:
+        if self.empty_frames and hasattr(self, "empty_image_label"):
+            self.empty_frame_index = (self.empty_frame_index + 1) % len(self.empty_frames)
+            try:
+                self.empty_image_label.configure(image=self.empty_frames[self.empty_frame_index])
+                self.root.after(110, self._animate_empty_state)
+            except tk.TclError:
+                return
 
     def _event_label(self, event: MacroEvent) -> tuple[str, str, str]:
         if event.action == "move":
@@ -449,13 +539,14 @@ class MacroRecorderApp:
 
     def _insert_action_row(self, index: int, event: MacroEvent) -> None:
         action, details, tag = self._event_label(event)
-        self.actions.insert("", min(index, len(self.actions.get_children())), iid=str(index), values=(index + 1, f"{event.at:0.2f} dtk", action, details), tags=(tag,))
+        self.actions.insert("", min(index, len(self.actions.get_children())), iid=str(index), values=(index + 1, f"{event.at:0.2f} dtk", action, details, "Terekam"), tags=(tag,))
 
     def _refresh_actions(self) -> None:
         self.actions.delete(*self.actions.get_children())
         for index, event in enumerate(self.events):
             self._insert_action_row(index, event)
-        self.count.set(f"{len(self.events)} langkah")
+        self.count.set(f"{len(self.events)} aksi")
+        self._update_empty_state()
 
     def _config_path(self) -> Path:
         base = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
@@ -787,7 +878,8 @@ class MacroRecorderApp:
             "playing": ("#8b68ed", "● MEMUTAR"),
             "paused": ("#efbb58", "● DIJEDA"),
         }[state]
-        self.state_badge.configure(text=badge, fg=color)
+        badge_bg = {"idle": "#123027", "arming": "#251b3d", "recording": "#3b1826", "playing": "#251b3d", "paused": "#392e16"}[state]
+        self.state_badge.configure(text=badge, fg=color, bg=badge_bg)
         self.status.set(text)
         recording = state == "recording"
         playing = state in ("playing", "paused")
@@ -826,7 +918,8 @@ class MacroRecorderApp:
         if str(index) in self.actions.get_children():
             return
         self._insert_action_row(index, event)
-        self.count.set(f"{len(self.events)} langkah")
+        self.count.set(f"{len(self.events)} aksi")
+        self._update_empty_state()
         self.actions.yview_moveto(1.0)
 
     def start_recording(self) -> None:

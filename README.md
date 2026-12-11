@@ -26,7 +26,7 @@ Klik dua kali `Jalankan.bat`. Saat pertama kali dibuka, aplikasi menyiapkan Pyth
 
 ## Membuat EXE
 
-Klik dua kali `Build-EXE.bat`. Hasil rilis satu file ada di `dist\MacroStudio-2.0.17.exe` dan dapat dijalankan tanpa memasang Python.
+Klik dua kali `Build-EXE.bat`. Hasil rilis satu file ada di `dist\MacroStudio.exe` dan dapat dijalankan tanpa memasang Python.
 
 ## Alur penggunaan
 

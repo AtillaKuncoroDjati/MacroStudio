@@ -4,4 +4,4 @@ __pycache__/
 /build-*/
 /*.spec
 /dist/*
-!/dist/MacroStudio-2.0.17.exe
+!/dist/MacroStudio.exe

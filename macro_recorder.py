@@ -23,7 +23,6 @@ from pynput.keyboard import Key, KeyCode
 
 
 APP_TITLE = "Macro Studio"
-APP_VERSION = "2.0.17"
 SCHEMA_VERSION = 3
 DEFAULT_SHORTCUTS = {
     "record": "Ctrl+Alt+R",
@@ -133,7 +132,7 @@ def visible_windows(excluded_pid: int) -> list[TargetWindow]:
 class MacroRecorderApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title(f"Macro Studio {APP_VERSION} · Desktop Recorder")
+        self.root.title("Macro Studio")
         screen_width = self.root.winfo_screenwidth()
         screen_height = self.root.winfo_screenheight()
         window_width = min(1280, max(820, screen_width - 48))
@@ -255,9 +254,8 @@ class MacroRecorderApp:
         tk.Label(logo_wrap, image=self.logo_image, bg="#1c1f2e").pack(padx=5, pady=5)
         title_group = ttk.Frame(identity)
         title_group.pack(side="left", anchor="w")
-        ttk.Label(title_group, text=f"MACRO STUDIO {APP_VERSION.upper()}", foreground="#b79aff", font=("Segoe UI", 9, "bold")).pack(anchor="w")
-        ttk.Label(title_group, text="Desktop Recorder", style="Title.TLabel").pack(anchor="w", pady=(1, 0))
-        ttk.Label(title_group, text="Rekam langkah. Tinjau. Putar ulang dengan kendali.", style="Muted.TLabel").pack(anchor="w", pady=(3, 0))
+        ttk.Label(title_group, text="Macro Studio", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(title_group, text="Perekam macro desktop · Rekam, tinjau, dan putar ulang.", style="Muted.TLabel").pack(anchor="w", pady=(4, 0))
         brand_art = tk.Canvas(heading, width=106, height=36, bg="#0d0e15", highlightthickness=0)
         brand_art.pack(side="right", padx=(12, 6))
         brand_art.create_line(4, 27, 24, 27, 36, 17, 57, 17, 71, 8, 101, 8, fill="#514174", width=2, smooth=True)
@@ -265,9 +263,6 @@ class MacroRecorderApp:
             brand_art.create_oval(x-radius, y-radius, x+radius, y+radius, fill=color, outline="")
         self.state_badge = tk.Label(heading, text="● SIAP", bg="#123027", fg="#10b981", font=("Segoe UI", 9, "bold"), padx=11, pady=7)
         self.state_badge.pack(side="right", anchor="center", padx=(10, 4))
-        mini_logo = tk.Label(heading, image=self.logo_image, bg="#0d0e15")
-        mini_logo.pack(side="right", padx=(8, 4))
-
         body = ttk.Frame(outer)
         body.pack(fill="both", expand=True)
         body.columnconfigure(0, weight=4, minsize=305)

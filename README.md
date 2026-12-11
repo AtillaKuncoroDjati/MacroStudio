@@ -1,42 +1,63 @@
 # Macro Studio
 
-Perekam macro desktop Windows dengan daftar langkah yang bisa ditinjau sebelum diputar. Versi rilis dikemas sebagai satu file EXE dengan ikon dan logo Macro Studio.
+Macro Studio adalah perekam aksi desktop untuk Windows. Aplikasi menangkap gerakan mouse, klik, scroll, dan tombol keyboard pada jendela yang dipilih, lalu menyimpan langkahnya sebagai berkas `.mcr` untuk ditinjau dan diputar ulang.
 
-## Fitur
+## Tampilan aplikasi
 
-- Rekam gerakan mouse, klik, scroll, dan tombol keyboard.
-- Pilih jendela target dan lihat status fokusnya secara langsung.
-- Rekaman otomatis memfokuskan target. Jika Windows tidak mengizinkannya, aplikasi membatalkan proses dan menjelaskan alasannya.
-- Playback menjaga jendela target tetap aktif. Jika fokus berpindah, aplikasi mencoba mengaktifkan target lagi dan menunggu sebelum mengirim langkah berikutnya.
-- Playback berhenti jika target ditutup atau aksi mouse berada di luar batas jendela target.
-- Jeda, lanjutkan, ubah kecepatan, hapus langkah, atau hentikan segera.
-- Mode Mini untuk kontrol ringkas.
-- Shortcut global dan jumlah putaran dapat diatur di **Pengaturan → Shortcut & playback**.
-- Putaran playback bisa diatur dari 1 sampai 100 kali. Nilai 0 mengulang terus hingga tombol Stop atau shortcut Stop ditekan.
-- Saat rekam atau playback dimulai, jendela utama masuk ke panel kontrol mini yang mengambang. Panel menunjukkan status, progress, dan nomor putaran; jendela utama dipulihkan setelah proses selesai.
-- Ukuran awal jendela menyesuaikan ruang layar agar area log dan kontrol bawah tetap terlihat tanpa harus memaksimalkan aplikasi.
-- Simpan macro sebagai `.mcr`. File berisi data langkah, bukan program yang dapat dieksekusi. Saat dibuka, format, tipe aksi, waktu, tombol, koordinat, ukuran file, dan checksum diperiksa.
-- Impor macro Jitbit `.mcr` berbasis teks untuk gerakan mouse, klik kiri, dan tombol keyboard yang didukung. Macro impor memakai koordinat layar; atur jendela target pada posisi yang sama sebelum playback. Macro sumber tidak ditimpa saat disimpan.
+![Tampilan final Macro Studio](docs/screenshots/macro-studio-final.png)
 
-Shortcut awal: Rekam `Ctrl+Alt+R`, Stop `Ctrl+Alt+T`, Putar `Ctrl+Alt+P`, Jeda `Ctrl+Alt+J`, Simpan `Ctrl+Alt+S`, Stop darurat `Ctrl+Shift+F12`.
+### Bagian antarmuka
 
-## Menjalankan
+| Bagian | Fungsi |
+| --- | --- |
+| **Rekam** | Memulai rekaman pada jendela target yang dipilih. Aksi baru muncul di tabel langkah. |
+| **Stop, Putar, Jeda** | Menghentikan rekaman, menjalankan macro, atau menjeda dan melanjutkan playback. |
+| **Hentikan darurat** | Menghentikan proses rekam atau playback yang sedang aktif. |
+| **Buka macro / Simpan** | Membuka dan menyimpan macro dalam format `.mcr`. |
+| **Mode mini** | Menampilkan kontrol ringkas. Saat rekam atau playback dimulai, panel mini tampil otomatis dan jendela utama dipulihkan setelah proses selesai. |
+| **Jendela target** | Memilih aplikasi yang akan direkam atau menerima playback. Tombol muat ulang memperbarui daftar jendela. Indikator di bawahnya menunjukkan apakah target sedang aktif. |
+| **Kecepatan playback** | Memilih kecepatan 0.5×, 1×, 1.5×, 2×, atau nilai lain dari daftar kustom. |
+| **Langkah macro** | Meninjau nomor, waktu, aksi, rincian, dan status tiap langkah. Pilih satu atau beberapa baris untuk menghapus langkah. |
+| **Status dan log** | Menunjukkan keadaan aplikasi, berkas yang dibuka, dan catatan proses terbaru. |
 
-Klik dua kali `Jalankan.bat`. Saat pertama kali dibuka, aplikasi menyiapkan Python dan memasang dependensi yang diperlukan.
+Menu **Berkas** berisi perintah rekaman baru, buka, simpan, dan keluar. Menu **Pengaturan** digunakan untuk mengubah shortcut serta jumlah pengulangan playback.
 
-## Membuat EXE
+## Cara menggunakan
 
-Klik dua kali `Build-EXE.bat`. Hasil rilis satu file ada di `dist\MacroStudio.exe` dan dapat dijalankan tanpa memasang Python.
+1. Buka `MacroStudio.exe`.
+2. Pada **Jendela target**, pilih aplikasi yang ingin direkam. Tekan tombol muat ulang bila aplikasinya belum muncul.
+3. Tekan **Rekam**. Macro Studio mengaktifkan target; rekaman dimulai setelah target terkonfirmasi aktif.
+4. Lakukan aksi pada target, lalu tekan **Stop**.
+5. Tinjau daftar langkah. Hapus baris yang tidak diperlukan, lalu tekan **Simpan** untuk menyimpan berkas `.mcr`.
+6. Pilih kecepatan dan jumlah pengulangan, lalu tekan **Putar** untuk menjalankan macro.
 
-## Alur penggunaan
+Saat playback, aplikasi berusaha menjaga jendela target tetap aktif. Jika fokus berpindah, Macro Studio akan mencoba mengaktifkan kembali target sebelum mengirim langkah selanjutnya. Aplikasi lain dapat terganggu selama playback; hentikan macro sebelum menggunakannya.
 
-1. Klik **Muat ulang**, lalu pilih jendela yang ingin dikendalikan.
-2. Klik **Rekam**. Macro Studio mengaktifkan jendela target dan mulai merekam setelah status target terkonfirmasi.
-3. Lakukan langkah yang diperlukan di aplikasi target, lalu tekan **Stop**.
-4. Periksa daftar langkah, simpan sebagai `.mcr`, lalu tekan **Putar**.
-5. Atur pengulangan dari **Pengaturan**: `1–100` untuk jumlah putaran tertentu, atau `0` untuk mengulang tanpa batas. Tekan Stop untuk mengakhiri pengulangan tanpa batas.
-6. Selama playback, jendela target akan diaktifkan kembali jika fokus berpindah. Ini membuat aplikasi lain sulit digunakan sampai playback dihentikan. Jangan merekam kredensial atau data sensitif.
+## Shortcut awal
 
-## Catatan keamanan
+| Aksi | Shortcut |
+| --- | --- |
+| Rekam | `Ctrl+Alt+R` |
+| Stop | `Ctrl+Alt+T` |
+| Putar | `Ctrl+Alt+P` |
+| Jeda / lanjut | `Ctrl+Alt+J` |
+| Simpan | `Ctrl+Alt+S` |
+| Hentikan darurat | `Ctrl+Shift+F12` |
 
-Checksum `.mcr` mendeteksi file yang rusak atau berubah; checksum tidak mengenkripsi atau membuktikan siapa pembuat file. Buka hanya file dari sumber tepercaya. Macro dapat menekan tombol dan melakukan klik seperti pengguna, jadi tinjau daftar langkah sebelum diputar. Aplikasi tidak mengirim input khusus ke proses tersembunyi dan tidak mencoba melewati anti-cheat atau batas keamanan Windows.
+Shortcut dan jumlah putaran dapat diubah lewat **Pengaturan → Shortcut & playback**. Jumlah putaran `1–100` menjalankan macro sebanyak angka tersebut. Nilai `0` mengulang tanpa batas sampai dihentikan.
+
+## Unduh dan build
+
+- Jalankan aplikasi dari [dist/MacroStudio.exe](dist/MacroStudio.exe). EXE ini dapat dijalankan tanpa memasang Python.
+- Untuk menjalankan dari source, buka `Jalankan.bat`. Saat pertama dijalankan, skrip menyiapkan Python dan dependensi yang diperlukan.
+- Untuk membuat EXE, jalankan `Build-EXE.bat`. Hasil build ditulis ke `dist/MacroStudio.exe`.
+
+## Format macro
+
+Macro disimpan sebagai data langkah di berkas `.mcr`, bukan sebagai program yang dapat dieksekusi. Saat membuka berkas, aplikasi memeriksa format, tipe aksi, waktu, tombol, koordinat, ukuran, dan checksum. Berkas yang rusak atau tidak sesuai format akan ditolak.
+
+Impor Jitbit `.mcr` berbasis teks tersedia untuk gerakan mouse, klik kiri, dan tombol keyboard yang didukung. Macro hasil impor menggunakan koordinat layar; posisikan jendela target seperti saat macro dibuat. Berkas sumber impor tidak ditimpa ketika hasilnya disimpan.
+
+## Keamanan
+
+Macro dapat mengirim tombol dan klik seperti pengguna. Tinjau langkah sebelum playback, gunakan hanya berkas dari sumber tepercaya, dan jangan merekam kata sandi atau data pribadi. Checksum mendeteksi perubahan atau kerusakan berkas, tetapi tidak mengenkripsi isi dan tidak membuktikan siapa pembuatnya. Macro Studio tidak mengirim input ke proses tersembunyi dan tidak mencoba melewati anti-cheat atau batas keamanan Windows.

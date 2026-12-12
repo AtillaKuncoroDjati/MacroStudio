@@ -1,6 +1,13 @@
 # Macro Studio
 
-Macro Studio adalah perekam aksi desktop untuk Windows. Aplikasi menangkap gerakan mouse, klik, scroll, dan tombol keyboard pada jendela yang dipilih, lalu menyimpan langkahnya sebagai berkas `.mcr` untuk ditinjau dan diputar ulang.
+<p align="center">
+  <img src="assets/aemeath-logo.png" width="96" height="96" alt="Logo Macro Studio">
+</p>
+
+<h2 align="center">Macro Studio</h2>
+<p align="center">Perekam macro desktop untuk Windows</p>
+
+Macro Studio menangkap gerakan mouse, klik, scroll, dan tombol keyboard pada jendela yang dipilih, lalu menyimpan langkahnya sebagai berkas `.mcr` untuk ditinjau dan diputar ulang.
 
 ## Tampilan aplikasi
 
@@ -44,7 +51,7 @@ Saat playback, aplikasi berusaha menjaga jendela target tetap aktif. Jika fokus 
 | Simpan | `Ctrl+Alt+S` |
 | Hentikan darurat | `Ctrl+Shift+F12` |
 
-Shortcut dan jumlah putaran dapat diubah lewat **Pengaturan → Shortcut & playback**. Jumlah putaran `1–100` menjalankan macro sebanyak angka tersebut. Nilai `0` mengulang tanpa batas sampai dihentikan.
+Shortcut bisa dikustomisasi langsung: buka **Pengaturan → Shortcut & playback**, klik kolom aksi, lalu tekan kombinasi tombol yang diinginkan (modifier seperti `Ctrl`, `Alt`, atau `Shift` harus disertakan). Kombinasi yang sama akan ditolak. Jumlah putaran `1–100` menjalankan macro sebanyak angka tersebut; nilai `0` mengulang tanpa batas sampai dihentikan.
 
 ## Unduh dan build
 

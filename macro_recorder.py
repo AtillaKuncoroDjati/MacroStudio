@@ -665,6 +665,7 @@ class MacroRecorderApp:
             entry = ttk.Entry(body, width=22)
             entry.insert(0, self.shortcuts[key])
             entry.grid(row=row, column=1, sticky="ew", pady=5)
+            entry.bind("<KeyPress>", lambda event, field=entry: self._capture_shortcut_key(event, field))
             entries[key] = entry
 
         repeat_row = ttk.Frame(body)
@@ -717,6 +718,29 @@ class MacroRecorderApp:
         dialog.bind("<Escape>", lambda _event: close_dialog())
         dialog.update_idletasks()
         dialog.grab_set()
+
+    @staticmethod
+    def _capture_shortcut_key(event: tk.Event, entry: ttk.Entry) -> str:
+        modifiers: list[str] = []
+        if event.state & 0x0004:
+            modifiers.append("Ctrl")
+        if event.state & 0x0008 or event.state & 0x20000:
+            modifiers.append("Alt")
+        if event.state & 0x0001:
+            modifiers.append("Shift")
+        keysym = str(event.keysym)
+        if keysym in {"Control_L", "Control_R", "Alt_L", "Alt_R", "Shift_L", "Shift_R"}:
+            return "break"
+        aliases = {"Escape": "Esc", "Return": "Enter", "space": "Space", "Prior": "PageUp", "Next": "PageDown"}
+        if keysym.startswith("F") and keysym[1:].isdigit():
+            key_name = keysym.upper()
+        else:
+            key_name = aliases.get(keysym, keysym.upper() if len(keysym) == 1 else keysym.title())
+        if not modifiers:
+            return "break"
+        entry.delete(0, "end")
+        entry.insert(0, "+".join([*modifiers, key_name]))
+        return "break"
 
     def enter_mini_mode(self, automatic: bool = False) -> None:
         if self.mini_window and self.mini_window.winfo_exists():
